@@ -446,7 +446,7 @@ async function impPdf(file){if(!file)return;try{const doc=await PDFLib.PDFDocume
 
 /* ---- shared Google Sheet database: every user who opens the link sees the same data ---- */
 /* PUT THE /exec ADDRESS OF YOUR APPS SCRIPT HERE (once). Everybody who opens this file then reads and writes the same Google Sheet. */
-const SOHE_DB_URL='https://script.google.com/macros/s/AKfycbwXCQYg5eL26VUN6Q3X_0KnzgmOlzibolyvh332F68A-nE-r8jL4HaQHmd8ZI9A2Kax/exec';
+const SOHE_DB_URL='https://script.google.com/macros/s/AKfycbzGOl4YHEWTqf6ctaBiYzYG2Xnkxnba53IWcq_FCElyvcEQBUX60D07cfrUG9Mo3KQv/exec';
 var SY={url:(()=>{try{const q=new URLSearchParams(location.search).get('db');if(q)localStorage.setItem('sohe_sheet_url',q);return SOHE_DB_URL||localStorage.getItem('sohe_sheet_url')||''}catch(e){return SOHE_DB_URL||''}})(),stamp:0,t:null,snap:{},sent:{},ready:false,
  touch(){const mark=(a,key,idk)=>a.forEach(x=>{const c=Object.assign({},x);delete c.mod;const j=JSON.stringify(c);if(this.snap[key+x[idk]]!==j){x.mod=Date.now();this.snap[key+x[idk]]=j}});mark(DB.obs,'o','id');mark(DB.users,'u','u')},
  badge(m){let b=$('#syb');if(!b){b=document.createElement('div');b.id='syb';b.style.cssText='position:fixed;left:8px;bottom:6px;font-size:11px;background:#fff;border:1px solid #ccd;border-radius:10px;padding:2px 8px;z-index:8';document.body.appendChild(b)}b.textContent='☁ '+m},
