@@ -446,7 +446,7 @@ async function impPdf(file){if(!file)return;try{const doc=await PDFLib.PDFDocume
 
 /* ---- shared Google Sheet database: every user who opens the link sees the same data ---- */
 /* PUT THE /exec ADDRESS OF YOUR APPS SCRIPT HERE (once). Everybody who opens this file then reads and writes the same Google Sheet. */
-const SOHE_DB_URL='';
+const SOHE_DB_URL='https://script.google.com/macros/s/AKfycbwrvLrRcLvdGRqXqsuVTUUehNuO1ORZC0mWkJ27cNhKbfVipESo4-UMA9kknV_oMlVX/exec';
 class SYErr extends Error{constructor(code,detail){super(detail||code);this.code=code;this.detail=detail||''}}
 const SYX={URL:['The address is missing or wrong. It must be the Web app address ending with /exec (not /dev).','العنوان ناقص أو خاطئ. يجب أن يكون عنوان تطبيق الويب وينتهي بـ /exec (وليس /dev).'],
  LOGIN:['Google asks for a sign-in. In Apps Script: Deploy > Manage deployments > Edit > Execute as: Me, Who has access: Anyone > Deploy (new version).','جوجل يطلب تسجيل دخول. في Apps Script: Deploy ثم Manage deployments ثم Edit، اجعل Execute as: Me وWho has access: Anyone ثم Deploy (نسخة جديدة).'],
