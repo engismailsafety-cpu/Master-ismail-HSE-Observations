@@ -514,13 +514,20 @@ document.head.appendChild(css);
 /* 1+3+9: new report form */
 const vN=vNew;vNew=function(){vN();let g=$('#rps');if(g){const np=(UR()||{}).np,nm=np?'':(ME.name||'');if(np){g.outerHTML='<input id="rps" type="hidden" value="__o">';$('#rp').style.display='';$('#rp').placeholder='Name or leave empty · الاسم أو اتركه فارغاً'}else g.outerHTML=`<input id="rps" type="hidden" value="${esc(nm)}"><input id="rpv" readonly value="${esc(nm)}" style="font-weight:600">`;g=$('#rps')}
  if(!$('#an2')&&g){g.closest('div').insertAdjacentHTML('beforeend',`<label><input type="checkbox" id="an2" style="width:auto" onchange="if($('#rpv'))$('#rpv').disabled=this.checked;if($('#rp'))$('#rp').disabled=this.checked"> ${B('Report anonymously','بلاغ مجهول')}</label>`)}
- const mt=$('#mt');if(mt)mt.insertAdjacentHTML('afterend',` <select id="ml" style="width:auto;display:inline" onchange="if(window.REC){window.REC.stop();setTimeout(mic,500)}"><option value="ar-EG"${LANG==='en'?'':' selected'}>عربي</option><option value="en-US"${LANG==='en'?' selected':''}>English</option></select>`);
+ const mt=$('#mt');if(mt)mt.insertAdjacentHTML('afterend',` <select id="ml" style="width:auto;display:inline" onchange="if(window.MA){mic();setTimeout(mic,700)}"><option value="ar-EG"${LANG==='en'?'':' selected'}>عربي</option><option value="en-US"${LANG==='en'?' selected':''}>English</option></select>`);
  const co=$('#co');if(co){const l=co.previousElementSibling&&co.previousElementSibling.previousElementSibling;if(l&&l.tagName==='LABEL')l.innerHTML=B('Immediate corrective solution: guidance for whoever saw the observation (suggested; edit)','الحل التصحيحي الفوري: إرشاد لمن رأى الملاحظة (مقترح؛ عدّل)');
   $('#ds').addEventListener('input',()=>{clearTimeout(window.IT);window.IT=setTimeout(()=>{if(!co.dataset.m&&!co.value.trim())co.value=imm($('#ds').value).replace(/ · [^\n]*[\u0600-\u06FF][^\n]*/g,m=>m)},700)})}};
-function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('#mc'),lab='🎤 Dictate · إملاء صوتي';if(!R)return alert('Voice dictation is not supported in this browser · الإملاء غير مدعوم في هذا المتصفح');
- if(window.REC){window.REC.stop();return}const r=window.REC=new R(),base=$('#ds').value;let left=+($('#mt')||{}).value||60;r.lang=($('#ml')||{}).value||'ar-EG';r.continuous=true;r.interimResults=false;
- const end=()=>{clearInterval(window.RT);window.REC=null;b.innerHTML=lab};r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';$('#ds').value=(base+' '+t).trim();aiN()};r.onerror=e=>{alert('Voice: '+e.error);end()};r.onend=end;
- try{r.start();b.innerHTML='⏹ '+left+'s';window.RT=setInterval(()=>{left--;b.innerHTML='⏹ '+left+'s';if(left<=0&&window.REC)window.REC.stop()},1000)}catch(e){end()}}
+async function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('#mc'),lab='🎤 Dictate · إملاء صوتي',mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+ if(window.MA){window.MA=false;try{window.REC&&window.REC.stop()}catch(e){}return}
+ if(!R)return alert('Voice dictation is not supported in this browser (use Chrome on Android or Safari on iOS) · الإملاء غير مدعوم في هذا المتصفح (استخدم Chrome على أندرويد أو Safari على آيفون)');
+ if(window.isSecureContext===false)return alert('The microphone needs a secure page (https://). Open the app from its https link, not from a file. · الميكروفون يحتاج صفحة آمنة (https). افتح التطبيق من الرابط وليس من ملف.');
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());await new Promise(r=>setTimeout(r,350))}catch(e){return alert('Microphone permission was denied. Allow it from the lock icon next to the address (Site settings > Microphone), then try again. · تم رفض إذن الميكروفون. اسمح به من أيقونة القفل بجوار العنوان (إعدادات الموقع ثم الميكروفون) وأعد المحاولة.')}}
+ let left=+($('#mt')||{}).value||60,acc=$('#ds').value;window.MA=true;
+ const end=()=>{window.MA=false;clearInterval(window.RT);window.REC=null;b.innerHTML=lab},go1=()=>{const r=window.REC=new R();r.lang=($('#ml')||{}).value||'ar-EG';r.continuous=!mob;r.interimResults=false;
+  r.onresult=e=>{let t='';for(let k=e.resultIndex;k<e.results.length;k++)if(e.results[k].isFinal)t+=e.results[k][0].transcript+' ';if(t){acc=(acc+' '+t).trim();$('#ds').value=acc;aiN()}};
+  r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(e.error==='not-allowed'||e.error==='service-not-allowed')alert('Microphone is blocked: allow it in the browser site settings. · الميكروفون محظور: اسمح به من إعدادات الموقع بالمتصفح');else alert('Voice: '+e.error);end()};
+  r.onend=()=>{if(window.MA&&left>0)setTimeout(()=>{try{go1()}catch(e){end()}},250);else end()};r.start()};
+ try{go1();b.innerHTML='⏹ '+left+'s';window.RT=setInterval(()=>{left--;b.innerHTML='⏹ '+left+'s';if(left<=0){window.MA=false;try{window.REC.stop()}catch(e){}}},1000)}catch(e){end()}}
 window.mic=mic;
 /* 2: register columns */
 const vR=vReg;vReg=function(){vR();const t=document.querySelector('#ap table');if(!t)return;t.parentElement.id='rg';
