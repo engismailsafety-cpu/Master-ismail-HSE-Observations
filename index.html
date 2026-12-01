@@ -108,7 +108,7 @@ const imm=t=>(IM.find(x=>x[0].test(t))||[0,'Make the area safe and inform your s
 function fileAI(f){if(!f)return;const done=t=>{if(t){const g=k=>(t.match(new RegExp(k+'\\s*[:：]\\s*(.*)','i'))||[])[1],m={ds:g('Description'),co:g('Immediate action'),lo:g('Location'),rp:g('Reporter[^:\\n]*'),fo:g('Field operator[^:\\n]*')};Object.entries(m).forEach(([k,v])=>{if(v&&v.trim()&&$('#'+k))$('#'+k).value=v.trim()});const d=g('Date'),p=g('Plant');if(d&&/^\d{4}-\d\d-\d\d/.test(d.trim()))$('#d').value=d.trim().slice(0,10);if(p&&PLANTS.includes(p.trim()))$('#pl').value=p.trim();if(!$('#ds').value)$('#ds').value=t.slice(0,600)}aiN();$('#an').innerHTML+='<br>📎 '+f.name+' — '+(/\.(txt|csv)$/i.test(f.name)?'text read and analysed · تمت القراءة والتحليل':'the local agent analyses the file name and your description; reading pictures needs a vision model · يحلل الوكيل اسم الملف والوصف')};if(/\.(txt|csv)$/i.test(f.name)){const r=new FileReader();r.onload=()=>done(r.result);r.readAsText(f)}else done(f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' '))}
 const RESP=[['Emergency','Now','فوراً'],['Urgent','3 days','خلال 3 أيام'],['Medium','14 days','خلال 14 يوماً'],['Low','30 days','خلال 30 يوماً']],respS=o=>RESP[3-Math.max(0,L(o.S||o.ag.S,o.P||o.ag.P))][0];
 const HDR=t=>`<div style="display:flex;align-items:center;gap:12px;border-bottom:3px solid #1f3864;padding-bottom:8px;margin-bottom:10px"><div style="font-size:44px">🛡️</div><div><b style="font-size:17px">SOHE Safety Observation Management System · نظام إدارة ملاحظات السلامة</b><br>Alexandria University · جامعة الإسكندرية — SOHE Master — PS Petrochemical Company<br><b style="color:#1f3864">${t}</b></div></div>`;
-const QRU='https://claude.ai/artifact/F2u5sTt3b4cTSwgsoiWhrc#new';
+const QRU='https://engismailsafety-cpu.github.io/Master-ismail-HSE-Observations/#new';
 const qrCard=()=>`<div class="cd"><h2>📱 QR · ${B('Open a new observation from any phone','افتح بلاغاً جديداً من أي هاتف')}</h2><div id="qr"></div><input id="qu" value="${DB.qr||QRU}" ${ME.role==='Admin'?'':'readonly'} onchange="DB.qr=this.value;sv();renderQR()"></div>`;
 function renderQR(){const e=$('#qr');if(!e||typeof QRCode==='undefined')return;e.innerHTML='';new QRCode(e,{text:(($('#qu')||{}).value)||DB.qr||QRU,width:150,height:150})}
 function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('#mc'),lab='🎤 Dictate · إملاء صوتي';if(!R)return alert('Voice dictation is not supported in this browser. On a phone, use the microphone key of the keyboard. · الإملاء غير مدعوم في هذا المتصفح، استخدم زر الميكروفون في لوحة المفاتيح');
@@ -232,7 +232,7 @@ function demo(){const mk=(d,p,t,desc,rp,S,P,dept,stt,x)=>Object.assign({id:id(),
 const a=[mk('2026-10-20','PDH','Unsafe condition','Oil leak at pump seal, puddle on the floor near the reaction area','Ali','C',4,'Maintenance Team',3),mk('2026-10-25','PP','Near miss','Gas detector near the flare line was out of service without a note, almost missed a gas leak','Mona','E',3,'Operation Team',2,{cm:[{n:'CEO',r:'CEO',x:'Resources approved, proceed urgently · تمت الموافقة على الموارد',top:true}]}),mk('2026-10-28','O&U','Unsafe act','Worker not wearing gloves, ignored the permit procedure','Ali','B',3,'Operation Team',6,{closeDate:'2026-11-02',verifier:'Safety Officer 1',vres:'ok'}),mk('2026-11-01','Admin','Unsafe condition','Scrap and waste blocking the walkway behind the workshop','Sara','A',2,'Planning Team',0)];
 DB.obs=[];a.forEach(o=>{o.id=id();DB.obs.push(o)});DB.nt=[];sv();V='reg';go()}
 function guest(){const u=DB.users.find(x=>x.np);ME={u:u.u,role:u.role,name:u.name,roles:[]};V='new';go()}
-if(location.hash==='#new'&&!ME.u){const u=DB.users.find(x=>x.np);if(u){ME={u:u.u,role:u.role,name:u.name,roles:[]};V='new'}}
+
 go();
 
 /* ===== SOHE v4: organization, one-window report, AI full-report draft, confirmations, alerts and lessons, fillable PDF ===== */
@@ -513,20 +513,21 @@ document.head.appendChild(css);
 /* 1+3+9: new report form */
 const vN=vNew;vNew=function(){vN();let g=$('#rps');if(g){const np=(UR()||{}).np,nm=np?'':(ME.name||'');if(np){g.outerHTML='<input id="rps" type="hidden" value="__o">';$('#rp').style.display='';$('#rp').placeholder='Name or leave empty · الاسم أو اتركه فارغاً'}else g.outerHTML=`<input id="rps" type="hidden" value="${esc(nm)}"><input id="rpv" readonly value="${esc(nm)}" style="font-weight:600">`;g=$('#rps')}
  if(!$('#an2')&&g){g.closest('div').insertAdjacentHTML('beforeend',`<label><input type="checkbox" id="an2" style="width:auto" onchange="if($('#rpv'))$('#rpv').disabled=this.checked;if($('#rp'))$('#rp').disabled=this.checked"> ${B('Report anonymously','بلاغ مجهول')}</label>`)}
- const mt=$('#mt');if(mt)mt.insertAdjacentHTML('afterend',` <select id="ml" style="width:auto;display:inline" onchange="if(window.MA){mic();setTimeout(mic,700)}"><option value="ar-EG"${LANG==='en'?'':' selected'}>عربي</option><option value="en-US"${LANG==='en'?' selected':''}>English</option></select>`);
+ 
  const co=$('#co');if(co){const l=co.previousElementSibling&&co.previousElementSibling.previousElementSibling;if(l&&l.tagName==='LABEL')l.innerHTML=B('Immediate corrective solution: guidance for whoever saw the observation (suggested; edit)','الحل التصحيحي الفوري: إرشاد لمن رأى الملاحظة (مقترح؛ عدّل)');
   $('#ds').addEventListener('input',()=>{clearTimeout(window.IT);window.IT=setTimeout(()=>{if(!co.dataset.m&&!co.value.trim())co.value=imm($('#ds').value).replace(/ · [^\n]*[\u0600-\u06FF][^\n]*/g,m=>m)},700)})}};
-async function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('#mc'),lab='🎤 Dictate · إملاء صوتي',mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+async function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('#mc'),lab='🎤 Dictate · إملاء صوتي';
  if(window.MA){window.MA=false;try{window.REC&&window.REC.stop()}catch(e){}return}
  if(!R)return alert('Voice dictation is not supported in this browser (use Chrome on Android or Safari on iOS) · الإملاء غير مدعوم في هذا المتصفح (استخدم Chrome على أندرويد أو Safari على آيفون)');
- if(window.isSecureContext===false)return alert('The microphone needs a secure page (https://). Open the app from its https link, not from a file. · الميكروفون يحتاج صفحة آمنة (https). افتح التطبيق من الرابط وليس من ملف.');
- if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());await new Promise(r=>setTimeout(r,350))}catch(e){return alert('Microphone permission was denied. Allow it from the lock icon next to the address (Site settings > Microphone), then try again. · تم رفض إذن الميكروفون. اسمح به من أيقونة القفل بجوار العنوان (إعدادات الموقع ثم الميكروفون) وأعد المحاولة.')}}
- let left=+($('#mt')||{}).value||60,acc=$('#ds').value;window.MA=true;
- const end=()=>{window.MA=false;clearInterval(window.RT);window.REC=null;b.innerHTML=lab},go1=()=>{const r=window.REC=new R();r.lang=($('#ml')||{}).value||'ar-EG';r.continuous=!mob;r.interimResults=false;
-  r.onresult=e=>{let t='';for(let k=e.resultIndex;k<e.results.length;k++)if(e.results[k].isFinal)t+=e.results[k][0].transcript+' ';if(t){acc=(acc+' '+t).trim();$('#ds').value=acc;aiN()}};
-  r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;if(e.error==='not-allowed'||e.error==='service-not-allowed')alert('Microphone is blocked: allow it in the browser site settings. · الميكروفون محظور: اسمح به من إعدادات الموقع بالمتصفح');else alert('Voice: '+e.error);end()};
-  r.onend=()=>{if(window.MA&&left>0)setTimeout(()=>{try{go1()}catch(e){end()}},250);else end()};r.start()};
- try{go1();b.innerHTML='⏹ '+left+'s';window.RT=setInterval(()=>{left--;b.innerHTML='⏹ '+left+'s';if(left<=0){window.MA=false;try{window.REC.stop()}catch(e){}}},1000)}catch(e){end()}}
+ if(window.isSecureContext===false)return alert('The microphone needs a secure page (https://) · الميكروفون يحتاج صفحة آمنة (https)');
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());await new Promise(r=>setTimeout(r,350))}catch(e){return alert('Microphone permission was denied. Allow it from the site settings and try again. · تم رفض إذن الميكروفون، اسمح به من إعدادات الموقع وأعد المحاولة.')}}
+ /* Arabic + English together: phrases are recognised alternately in both languages; a phrase not understood is retried in the other language */
+ const LG=['ar-EG','en-US'];let li=0,left=+($('#mt')||{}).value||60,acc=$('#ds').value;window.MA=true;
+ const end=()=>{window.MA=false;clearInterval(window.RT);window.REC=null;b.innerHTML=lab},go1=()=>{const r=window.REC=new R();r.lang=LG[li];r.continuous=false;r.interimResults=false;r.maxAlternatives=1;let ok=0;
+  r.onresult=e=>{let t='';for(let k=e.resultIndex;k<e.results.length;k++){const x=e.results[k];if(!x.isFinal)continue;const c=x[0].confidence;if(c&&c<0.5)continue;t+=x[0].transcript+' '}if(t){ok=1;acc=(acc+' '+t).trim();$('#ds').value=acc;aiN()}};
+  r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted'||e.error==='language-not-supported')return;if(e.error==='not-allowed'||e.error==='service-not-allowed')alert('Microphone is blocked: allow it in the browser site settings. · الميكروفون محظور: اسمح به من إعدادات الموقع');else alert('Voice: '+e.error);end()};
+  r.onend=()=>{if(window.MA&&left>0){if(!ok)li=1-li;setTimeout(()=>{try{go1()}catch(e){end()}},200)}else end()};r.start()};
+ try{go1();b.innerHTML='⏹ '+left+'s · ع/EN';window.RT=setInterval(()=>{left--;b.innerHTML='⏹ '+left+'s · '+(LG[li]==='ar-EG'?'ع':'EN');if(left<=0){window.MA=false;try{window.REC.stop()}catch(e){}}},1000)}catch(e){end()}}
 window.mic=mic;
 /* 2: register columns */
 const vR=vReg;vReg=function(){vR();const t=document.querySelector('#ap table');if(!t)return;t.parentElement.id='rg';
@@ -534,10 +535,14 @@ const vR=vReg;vReg=function(){vR();const t=document.querySelector('#ap table');i
  const h=t.rows[0];if(h&&h.cells.length===H.length)[...h.cells].forEach((c,i)=>c.textContent=H[i]);t.insertAdjacentHTML('afterbegin','<colgroup>'+W.map(w=>`<col style="width:${w}px">`).join('')+'</colgroup>');
  $('#ap').insertAdjacentHTML('afterbegin',`<div style="text-align:right"><button class="b s" onclick="fullSync()">🔄 ${B('Full sync with Google','مزامنة كاملة مع جوجل')}</button></div>`)};
 /* 5: full sync */
-window.fullSync=function(){if(!SY.url)return alert('Google URL missing · عنوان جوجل غير مضبوط');DB.obs.forEach(o=>o.mod=Date.now());SY.sent={};SY.send().then(()=>SY.pull(true)).then(()=>{toast('✔ Synced · تمت المزامنة');go()}).catch(e=>alert(syExplain(e)))};
+window.fullSync=async function(){if(!SY.url)return alert('Google URL missing · عنوان جوجل غير مضبوط');if(window.FSB)return;window.FSB=1;
+ try{const all=DB.obs.slice(),n=4;for(let i=0;i<all.length;i+=n){const part=all.slice(i,i+n);SY.badge('full sync '+Math.min(i+n,all.length)+'/'+all.length+' …');part.forEach(o=>{o.mod=o.mod||Date.now()});await SY.call('',{action:'save',by:ME.name||'',db:{obs:part}});part.forEach(o=>{SY.sent[o.id]=o.mod})}
+  SY.badge('full sync: users and settings …');await SY.call('',{action:'save',by:ME.name||'',db:Object.assign(SY.pack(),{obs:[]})});SY.badge('full sync: reloading …');await SY.pull(true);SY.okb('full sync done '+new Date().toLocaleTimeString()+' · '+all.length+' observations');toast('✔ Synced · تمت المزامنة');go()}
+ catch(e){SY.fail(e);alert(syExplain(e))}finally{window.FSB=0}};
+
 const lg=login;login=function(){lg.apply(this,arguments);setTimeout(()=>{try{SY.pull(true).then(go)}catch(e){}},600)};
 setInterval(()=>{try{if(ME.u)SY.pull(true)}catch(e){}},60000);
-const p0=SY.pack.bind(SY);SY.pack=()=>Object.assign(p0(),{best:DB.best||[],tks:DB.tks||[],depts:DB.depts||[]});const m0=SY.merge;SY.merge=function(db,f){let c=m0.call(this,db,f);['best','tks','depts'].forEach(k=>{if(db[k]&&JSON.stringify(db[k])!==JSON.stringify(DB[k]||[])){DB[k]=db[k];c++}});return c};
+const p0=SY.pack.bind(SY);SY.pack=()=>{const q=p0(),d=SY.dk||{};['best','tks','depts'].forEach(k=>{if(d[k])q[k]=DB[k]||[]});return q};const m0=SY.merge;SY.merge=function(db,f){let c=m0.call(this,db,f);['best','tks','depts'].forEach(k=>{if(!(SY.dk&&SY.dk[k])&&db[k]&&JSON.stringify(db[k])!==JSON.stringify(DB[k]||[])){DB[k]=db[k];c++}});return c};
 /* 4: structured editable AI report */
 window.zn=(i,k,team,v)=>{const o=get(i),z=o.cz[k];if(team){z.tn=z.tn||{};z.tn[team]=v}else z.note=v;sv()};
 function rptUI(o,ro){const can=canEd(o)&&!ro,ev=o.cz.filter(z=>z.lv==='event').map(z=>esc(czLine('event',z.code))).join(' ؛ ')||'—';
@@ -577,7 +582,7 @@ const vA=vAlerts;vAlerts=function(){vA();const mg=ME.role==='Admin'||hasR('HSE M
  $('#ap').insertAdjacentHTML('afterbegin',`<div class="cd"><h2>⭐ ${B('Best observations of the month','أفضل ملاحظات الشهر')}</h2>${mg?`<p class="m">${B('AI selection; the HSE manager decides what is sent to everyone, or picks any observation manually.','اختيار الذكاء الاصطناعي؛ مدير السلامة يقرر ما يُرسل للجميع أو يختار أي ملاحظة يدوياً.')}</p>`+bm().map(o=>`<div class="cm top"><b>${o.id}</b> ${pill(o.S,o.P)} · ${o.plant} — ${esc((o.desc||'').slice(0,140))} <button class="b s" onclick="bestSend('${o.id}')">📣 ${B('Send to all','إرسال للجميع')}</button></div>`).join('')+`<div style="display:flex;gap:6px;margin-top:8px"><select id="bmx"><option value="">— ${B('pick manually','اختيار يدوي')} —</option>${DB.obs.map(o=>`<option value="${o.id}">${o.id} · ${esc((o.desc||'').slice(0,50))}</option>`).join('')}</select><button class="b" style="margin:0" onclick="bestMan()">📣</button></div>`:''}<h3>${B('Sent','المُرسلة')}</h3>${L2.map(b=>`<div class="cm">⭐ <b>${b.id}</b> (${b.m}) · ${esc(b.txt)}</div>`).join('')||'<span class="m">—</span>'}</div>`)};
 /* ===== v4 ===== */
 const GH='https://engismailsafety-cpu.github.io/Master-ismail-HSE-Observations/';
-renderQR=function(){const e=$('#qr');if(!e||typeof QRCode==='undefined')return;const u=$('#qu');if(u){u.value=GH;u.readOnly=true}e.innerHTML='';new QRCode(e,{text:GH,width:150,height:150})};
+renderQR=function(){const e=$('#qr');if(!e||typeof QRCode==='undefined')return;const u=$('#qu');if(u){u.value=GH+'#new';u.readOnly=true}e.innerHTML='';new QRCode(e,{text:GH+'#new',width:150,height:150})};
 window.dlForm=async function(){try{const {PDFDocument,StandardFonts}=PDFLib,doc=await PDFDocument.create(),pg=doc.addPage([595,842]),f=await doc.embedFont(StandardFonts.Helvetica),fb=await doc.embedFont(StandardFonts.HelveticaBold),form=doc.getForm();pg.drawText('SOHE Safety Observation Report (fillable form)',{x:40,y:805,size:15,font:fb});pg.drawText('Document control: IK_HSE_2026 | Prepared By: Ismail Kamal',{x:40,y:790,size:8,font:f});
  let y=770;[['Date',1],['Plant / Unit',1],['Location',1],['Reporter (or Anonymous)',1],['Type: Unsafe act / Unsafe condition / Near miss / Good practice',1],['Description of the observation',5],['Immediate corrective action taken / suggested',4],['Severity (1-4) and Probability (A-E)',1],['Recommendation to prevent recurrence',4]].forEach(([l,n],i)=>{pg.drawText(l,{x:40,y:y,size:9,font:fb});const h=18*n+4,t=form.createTextField('f'+i);if(n>1)t.enableMultiline();t.addToPage(pg,{x:40,y:y-h-4,width:515,height:h,font:f,borderWidth:1});y-=h+30});
  const b=await doc.save(),u=URL.createObjectURL(new Blob([b],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download='SOHE_Observation_Report_Fillable.pdf';a.click()}catch(e){alert('PDF error: '+e.message)}};
@@ -601,7 +606,7 @@ const vH0=vHelp;vHelp=function(){vH0();const I=[['Open the app link or scan the 
  $('#ap').insertAdjacentHTML('afterbegin',`<div class="cd"><h2>📋 ${B('Operating instructions','تعليمات تشغيل التطبيق')}</h2><ol>${I.map(x=>`<li>${x[0]}<br><span class="m">${x[1]}</span></li>`).join('')}</ol></div>`)};
 /* 10 multiple timed ticker items + AI pick */
 window.TKS=()=>(DB.tks||[]).filter(x=>x.t&&(!x.exp||x.exp>=TD()));
-const nv=nav;nav=function(){nv.apply(this,arguments);const a=TKS();if(a.length&&$('#tk'))$('#tk').innerHTML=a.map(x=>`<span>📢 ${esc(x.t)}</span>`).join(' ')};
+const nv=nav;nav=function(){nv.apply(this,arguments);if(V!=='reg'){const x=$('#frm');if(x)x.remove()}const a=TKS();if(a.length&&$('#tk'))$('#tk').innerHTML=a.map(x=>`<span>📢 ${esc(x.t)}</span>`).join(' ')};
 window.tkN=n=>{n=Math.max(1,Math.min(10,+n||1));DB.tks=DB.tks||[];while(DB.tks.length<n)DB.tks.push({t:'',exp:''});DB.tks.length=n;sv();go()};
 window.tkS=(i,v)=>{DB.tks[i].t=v;sv();nav()};
 window.tkD=(i,d)=>{DB.tks[i].exp=+d?new Date(Date.now()+d*864e5).toISOString().slice(0,10):'';sv();go()};
@@ -616,7 +621,7 @@ window.aiC=(i,t)=>{const o=get(i);o.aiConf=o.aiConf||{};o.aiConf[t]={by:ME.name,
 window.aiR=i=>{const o=get(i);o.rep={state:'draft'};o.aiConf={};sv();go()};
 window.clsD=i=>{const o=get(i),v=$('#cd1').value;if(!v)return alert('Closing date required · أدخل تاريخ الإغلاق');o.closeDate=v;o.execConf={by:ME.name,at:NOW()};if(o.status<4)o.status=4;nt(['Field Operator','Operation Team'],o,`${o.id}: work completed ${v}. Please confirm closure.`,`${o.id}: انتهى العمل ${v}، برجاء تأكيد الإغلاق`,o.fo);sv();toast();go()};
 const FT=(n,h)=>`<h3 style="background:#1f3864;color:#fff;padding:4px 8px;margin:12px 0 4px">${n}</h3>${h}`,FK=(a,b)=>`<tr><th style="text-align:left;width:28%;background:#eef2f8">${a}</th><td style="white-space:normal">${b||'—'}</td></tr>`;
-vDet=function(o,ro){ensure(o);if(!o.aiInit){if(!o.cz.length&&!(o.plan||[]).length)genReport(o,true);o.aiInit=1}o.aiConf=o.aiConf||{};
+vDet=function(o,ro){ensure(o);if(!o.aiInit){if(!o.cz.length&&!(o.plan||[]).length){try{genReport(o,true)}catch(e){console.log(e)}}o.aiInit=1}o.aiConf=o.aiConf||{};
  const reg=o.rep.state==='registered',e=!ro&&!reg,id=o.id,ri=(DB.users.find(u=>u.name===o.reporter)||{}),
  tm=TT.map(t=>{const d=o.team[t],ok=e&&meT(t);return`<tr><td>${t}<br>${TAR(t)}</td><td>${esc(d.sub||'')}</td><td>${esc(d.by||'')}</td><td><textarea dir="auto" rows="2" ${ok?'':'readonly'} onchange="tmS('${id}','${t}',this.value)">${esc(d.note||'')}</textarea></td></tr>`}).join(''),
  rc=TT.map(t=>{const d=o.prevT[t],ok=e&&meT(t);return`<tr><td>${t}<br>${TAR(t)}</td><td>${esc(d.by||'')}</td><td><textarea dir="auto" rows="4" ${ok?'':'readonly'} onchange="pvS('${id}','${t}',this.value)">${esc(d.x||'')}</textarea></td></tr>`}).join(''),
@@ -642,6 +647,12 @@ syR();const lg2=login;login=function(){lg2.apply(this,arguments);syR()};
 window.dpA=()=>{const n=$('#dpn').value.trim(),a=$('#dpa').value.trim();if(!n)return;syR();DB.depts.push({n,a:a||n,r:[[n+' Manager','مدير الإدارة'],[n+' Team','فريق الإدارة']]});syR();sv();go()};
 window.dpR=i=>{const n=$('#rn'+i).value.trim(),a=$('#ra'+i).value.trim();if(!n)return;DB.depts[i].r.push([DB.depts[i].n+' '+n,a||n]);syR();sv();go()};
 const vU0=vUsers;vUsers=function(){vU0();if(ME.role!=='Admin')return;syR();$('#ap').insertAdjacentHTML('afterbegin',`<div class="cd"><h2>🏢 ${B('Departments and roles','الإدارات والأدوار')}</h2>${DB.depts.map((d,i)=>`<div style="margin:6px 0"><b>${esc(d.n)} · ${esc(d.a)}</b>: ${d.r.map(r=>`<span class="chip">${esc(r[0])} · ${esc(r[1])}</span>`).join(' ')} <input id="rn${i}" placeholder="Role · الدور" style="width:120px;display:inline"> <input id="ra${i}" placeholder="بالعربي" style="width:120px;display:inline"> <button class="b s" onclick="dpR(${i})">+</button></div>`).join('')}<input id="dpn" placeholder="New department · إدارة جديدة" style="width:170px;display:inline"> <input id="dpa" placeholder="بالعربي" style="width:140px;display:inline"> <button class="b" style="margin:0" onclick="dpA()">+ ${B('Department','إدارة')}</button></div>`)};
+/* v6: report opens as a window; alerts/depts/best pushed only when edited */
+['tkN','tkS','tkD','tkAI','dpA','dpR','bestSend'].forEach(n=>{const f=window[n];window[n]=function(){(SY.dk=SY.dk||{})[n.startsWith('tk')?'tks':n.startsWith('dp')?'depts':'best']=1;return f.apply(this,arguments)}});
+const s0=SY.send.bind(SY);SY.send=function(){const d=Object.assign({},SY.dk||{}),pr=s0();SY.dk={};return pr.then(r=>{if(SY.err)Object.assign(SY.dk=SY.dk||{},d);return r})};
+const vR4=vReg;vReg=function(){vR4();const old=$('#frm');if(old)old.remove();const o=SEL&&get(SEL);if(!o)return;const ap=$('#ap'),t=ap.querySelector('table'),box=t&&(t.closest('.cd,.sc')||t.parentElement),f=[...ap.children].filter(c=>c!==box&&c.textContent.includes('IK_HSE_2026')).pop();if(!f)return;
+ const ov=document.createElement('div');ov.id='frm';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;overflow:auto;padding:10px';ov.innerHTML='<div style="max-width:1000px;margin:0 auto;background:var(--bg,#fff);border-radius:10px;padding:8px"><div style="text-align:left"><button class="b" onclick="SEL=null;go()">✕ Close · إغلاق</button></div></div>';ov.firstChild.appendChild(f);document.body.appendChild(ov)};
+if(location.hash==='#new'){if(!ME.u){const u=DB.users.find(x=>x.np);if(u)ME={u:u.u,role:u.role,name:u.name,roles:[]}}if(ME.u)V='new'}
 go();})();
 </script>
 </body></html>
