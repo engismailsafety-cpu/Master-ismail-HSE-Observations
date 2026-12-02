@@ -606,7 +606,7 @@ const vH0=vHelp;vHelp=function(){vH0();const I=[['Open the app link or scan the 
  $('#ap').insertAdjacentHTML('afterbegin',`<div class="cd"><h2>📋 ${B('Operating instructions','تعليمات تشغيل التطبيق')}</h2><ol>${I.map(x=>`<li>${x[0]}<br><span class="m">${x[1]}</span></li>`).join('')}</ol></div>`)};
 /* 10 multiple timed ticker items + AI pick */
 window.TKS=()=>(DB.tks||[]).filter(x=>x.t&&(!x.exp||x.exp>=TD()));
-const nv=nav;nav=function(){nv.apply(this,arguments);if(V!=='reg'){const x=$('#frm');if(x)x.remove()}const a=TKS();if(a.length&&$('#tk'))$('#tk').innerHTML=a.map(x=>`<span>📢 ${esc(x.t)}</span>`).join(' ')};
+const nv=nav;nav=function(){nv.apply(this,arguments);if(V!=='reg'){const x=$('#frm');if(x)x.remove()}const a=TKS();if(a.length&&$('#tk'))$('#tk').innerHTML=`<span style="animation-duration:${Math.max(24,Math.round(a.map(x=>x.t).join('').length*.3))}s">${a.map(x=>`📢 ${esc(x.t)}`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ')}</span>`};
 window.tkN=n=>{n=Math.max(1,Math.min(10,+n||1));DB.tks=DB.tks||[];while(DB.tks.length<n)DB.tks.push({t:'',exp:''});DB.tks.length=n;sv();go()};
 window.tkS=(i,v)=>{DB.tks[i].t=v;sv();nav()};
 window.tkD=(i,d)=>{DB.tks[i].exp=+d?new Date(Date.now()+d*864e5).toISOString().slice(0,10):'';sv();go()};
